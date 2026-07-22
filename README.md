@@ -20,7 +20,7 @@
 
 ## 環境構築手順
 
-### Laravel 10.x を指定してプロジェクトを作成
+**Laravel 10.x を指定してプロジェクトを作成**
 
 docker run --rm \
  -u "$(id -u):$(id -g)" \
@@ -32,11 +32,11 @@ docker run --rm \
 
 プロジェクト作成後、contact-form-app ディレクトリに移動し、Laravel Sailをインストールします。
 
-### プロジェクトディレクトリに移動
+**プロジェクトディレクトリに移動**
 
 cd contact-form-app
 
-### Laravel Sailをインストール
+**Laravel Sailをインストール**
 
 docker run --rm \
  -u "$(id -u):$(id -g)" \
@@ -46,7 +46,7 @@ docker run --rm \
  laravelsail/php82-composer:latest \
  composer require laravel/sail --dev
 
-### Sailの設定ファイルをパブリッシュ（MySQLを選択）
+**Sailの設定ファイルをパブリッシュ（MySQLを選択）**
 
 docker run --rm \
  -u "$(id -u):$(id -g)" \
@@ -56,7 +56,7 @@ docker run --rm \
  laravelsail/php82-composer:latest \
  php artisan sail:install --with=mysql
 
-### .env ファイルの設定
+**.env ファイルの設定**
 
 .env ファイルを開き、データベース接続情報が以下と一致していることを確認します。
 
@@ -69,7 +69,7 @@ DB_PASSWORD=password
 
 重要: DB_HOST は localhost や 127.0.0.1 ではなく、Dockerコンテナ名である mysql を指定します。
 
-### フロントエンドのセットアップ (Vite & Tailwind CSS)
+**フロントエンドのセットアップ (Vite & Tailwind CSS)**
 
 本プロジェクトでは、フロントエンドのスタイリングにTailwind CSSを使用します。
 
@@ -116,7 +116,7 @@ open .
    sail npm run dev
    注意: sail npm run dev は実行したままにしておく必要があります。
 
-### phpMyAdminの追加
+**phpMyAdminの追加**
 
 compose.yaml を開き、mysql サービスの後に以下の設定を追加してください。
 
@@ -135,28 +135,28 @@ compose.yaml に追加する内容:
         depends_on:
             - mysql
 
-### Sailをバックグラウンドで起動
+**Sailをバックグラウンドで起動**
 
 ./vendor/bin/sail up -d
 
-### エイリアスを設定して 'sail' だけでコマンドを実行できるようにする
+**エイリアスを設定して 'sail' だけでコマンドを実行できるようにする**
 
 echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.zshrc
 
-### または bash の場合
+**または bash の場合**
 
-### echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.bashrc
+echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.bashrc
 
-### シェルを再起動するか、新しいターミナルを開いてエイリアスを有効にする
+**シェルを再起動するか、新しいターミナルを開いてエイリアスを有効にする**
 
 exec $SHELL
 
-### アプリケーションキーの生成
+**アプリケーションキーの生成**
 
 ルートで以下のコマンドを実行する
 sail artisan key:generate
 
-### データベースのマイグレーションと初期データ投入
+**データベースのマイグレーションと初期データ投入**
 
 以下のコマンドでテーブルを作成し、初期データを投入します。
 sail artisan migrate --seed
